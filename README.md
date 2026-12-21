@@ -76,7 +76,7 @@ mech run -c <chain>
 | `mech prepare-metadata --name <name> -c <chain> --offchain-url <url>` | Same as above, also sets the offchain URL in metadata and `.env` |
 | `mech prepare-metadata --name <name> -c <chain> --operator-name <op> --operator-domain <host>` | Same as above, also records who operates the mech (`--operator-contact` is optional) |
 | `mech prepare-metadata --name <name> -c <chain> --benchmark-url <url> --benchmark <tool> <metric> <window>` | Same as above, also links each tool to its live score (`--benchmark` is repeatable) |
-| `mech prepare-metadata --name <name> -c <chain> --expected-cost <tool> <amount>` | Same as above, also publishes what each tool usually costs in base units, as guidance for requesters' caps (`--expected-cost` is repeatable; needs `CAP_AND_ACTUAL_ENABLED=true` in the chain `.env` so the Mech charges actual cost instead of the full signed cap) |
+| `mech prepare-metadata --name <name> -c <chain> --expected-cost <tool> <amount>` | Same as above, also publishes what each tool usually costs in base units, as guidance for requesters' caps (`--expected-cost` is repeatable; changes no charge while the packaged Mech serves on-chain requests only; once off-chain requests are enabled, needs `CAP_AND_ACTUAL_ENABLED` set to `true` in `~/.operate-mech/config/config_mech_<chain>.json` so the Mech charges actual cost instead of the full signed cap) |
 | `mech prepare-metadata --name <name> -c <chain> --terms-url <url>` | Same as above, also publishes the operator's terms link in the metadata and on off-chain responses |
 | `mech prepare-metadata --name <name> -c <chain> --erc8004-agent-id <id>` | Same as above, with the ERC-8004 agent id set by hand instead of resolved from the marketplace |
 | `mech update-metadata -c <chain>` | Update the metadata hash on-chain via Safe transaction |
@@ -114,7 +114,7 @@ mech run -c <chain>
 
 4. If your tool requires API keys or other secrets, add them to `~/.operate-mech/.env`.
 
-5. **(Optional)** If your mech should serve off-chain requests over HTTP, provide a URL that routes to the mech's HTTP server (`localhost:8000`). This URL is included in the mech's on-chain metadata so that clients can discover it:
+5. **(Optional)** Publish a URL that routes to the mech's HTTP server (`localhost:8000`) in the mech's on-chain metadata, so that clients can discover it. The packaged mech serves on-chain requests only and answers off-chain requests with a `503`, so setting the URL does not turn off-chain requests on:
     ```bash
     mech prepare-metadata --name <name> -c <chain> --offchain-url <url>
     ```
