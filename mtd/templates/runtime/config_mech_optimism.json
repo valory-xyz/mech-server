@@ -101,7 +101,7 @@
     },
     "MECH_TYPE": {
       "name": "Mech type",
-      "description": "Type of mech to deploy (Native, Token, or Nevermined)",
+      "description": "Type of mech to deploy (Native, Token, TokenUSDC, or Nevermined)",
       "value": "Native",
       "provision_type": "user"
     },
@@ -155,7 +155,7 @@
     },
     "SERVICE_ENDPOINT_BASE": {
       "name": "Service endpoint base URL",
-      "description": "Public base URL where the mech serves off-chain requests. Used by the HTTP handler to allowlist incoming request hostnames.",
+      "description": "Public base URL of the mech's HTTP server. Used by the HTTP handler to allowlist incoming request hostnames.",
       "value": "https://dummy_service.autonolas.tech/",
       "provision_type": "fixed"
     },
@@ -197,7 +197,7 @@
     },
     "MARKETPLACE_FEE_BP": {
       "name": "Marketplace fee",
-      "description": "The marketplace's fee in basis points, used to gross up the charge so the mech keeps its cost after the fee. 1500 matches the current marketplace.",
+      "description": "The marketplace's fee in basis points, used to gross up the charge so the mech keeps its cost after the fee.",
       "value": "1500",
       "provision_type": "fixed"
     },

@@ -207,8 +207,7 @@ BenchmarkArg = Tuple[str, str, str]
 ExpectedCostArg = Tuple[str, str]
 
 # The asset a mech of each MECH_TYPE is paid in, as readers of the manifest
-# name it. Nevermined mechs are not listed: the type does not say whether
-# the subscription is settled in the native token or in USDC.
+# name it. Nevermined is absent, as in MECH_TYPE_PAYMENT_TYPE (deploy_mech.py).
 PAYMENT_ASSET_BY_MECH_TYPE = {
     "Native": "native",
     "Token": "olas",  # nosec B105
@@ -508,7 +507,10 @@ def _resolve_erc8004_agent_id(
     "--offchain-url",
     type=str,
     default=None,
-    help="Public URL where the mech serves off-chain requests.",
+    help=(
+        "Public URL of the mech's HTTP server, published in the metadata. "
+        "Setting it does not turn off-chain requests on."
+    ),
 )
 @click.option(
     "--terms-url",

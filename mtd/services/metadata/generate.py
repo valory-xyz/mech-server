@@ -35,9 +35,6 @@ INIT_PY = "__init__.py"
 COMPONENT_YAML = "component.yaml"
 TOOLS_IDENTIFIERS = frozenset(["ALLOWED_TOOLS", "AVAILABLE_TOOLS"])
 BENCHMARK_WINDOWS = ("7d", "30d", "90d", "all")
-# The asset an expected cost is stated in, as readers compare it against
-# the mech's payment type: native for NATIVE and NATIVE_NVM mechs, olas for
-# OLAS_TOKEN mechs, usdc for USDC_TOKEN and TOKEN_NVM_USDC mechs.
 PAYMENT_ASSETS = ("native", "olas", "usdc")
 UINT256_MAX = 2**256 - 1
 MAX_HOSTNAME_LENGTH = 253
@@ -243,11 +240,12 @@ def _amount_error(amount: str) -> Optional[str]:
     """Return why ``amount`` is not a canonical positive uint256 decimal string, or None."""
     if not amount.isascii() or not amount.isdecimal():
         return "it must be a decimal integer string with digits only"
-    if str(int(amount)) != amount:
+    value = int(amount)
+    if str(value) != amount:
         return "it must not have leading zeros"
-    if int(amount) == 0:
+    if value == 0:
         return "it must be greater than zero"
-    if int(amount) > UINT256_MAX:
+    if value > UINT256_MAX:
         return "it must fit a uint256"
     return None
 

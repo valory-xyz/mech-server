@@ -36,16 +36,8 @@ MECH_MARKETPLACE_JSON_URL = (
 )
 DEFAULT_TIMEOUT = 30
 
-# Registry of MechFactory contract addresses, nested as:
-#   chain -> marketplace_address -> mech_type -> ordered candidate factories
-# where:
-#   chain             = Chain enum (from olas-operate-middleware)
-#   marketplace_address = value of the MECH_MARKETPLACE_ADDRESS env variable
-#   mech_type         = value of MECH_TYPE ("Native", "Token", "Nevermined", etc.)
-#   candidates        = MechFactory addresses, newest deployment first
-# A marketplace only accepts a factory it has enabled, and which factories are
-# enabled changes with marketplace upgrades, so the candidates are probed
-# on-chain and the first enabled one is used.
+# chain -> MECH_MARKETPLACE_ADDRESS -> MECH_TYPE -> candidate factories, newest
+# first; the first one the marketplace has enabled is used.
 # Sources: https://github.com/valory-xyz/mech-quickstart/tree/main/contracts
 #          https://github.com/valory-xyz/autonolas-marketplace/pull/211
 # nosec B105 — public on-chain factory addresses, not secrets; bandit
@@ -113,9 +105,8 @@ MECH_FACTORY_ADDRESS: Dict[Chain, Dict[str, Dict[str, Tuple[str, ...]]]] = {
 # PAYMENT_TYPE constant of the OlasMech implementation each mech type deploys.
 # The marketplace reverts a create() whose payment type has no balance tracker
 # registered, so this is pre-checked where the mech type pins the payment type.
-# The Nevermined mech type is deliberately absent: its factory deploys the
-# native or the USDC subscription mech depending on the chain, so the payment
-# type is not determined by the mech type alone.
+# Nevermined is absent: its factory deploys a native or a USDC subscription
+# mech depending on the chain, so the mech type does not pin the payment type.
 # Source: https://github.com/valory-xyz/autonolas-marketplace/tree/main/contracts
 MECH_TYPE_PAYMENT_TYPE: Dict[str, str] = {
     "Native": "0xba699a34be8fe0e7725e93dcbce1701b0211a8ca61330aaeb8a05bf2ec7abed1",
